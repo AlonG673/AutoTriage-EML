@@ -1,0 +1,53 @@
+Return-Path: <bounce+99421@github.com>
+Delivered-To: employee@company-corp.com
+Received: from mail-relay.company-corp.com ([10.10.1.15])
+	by mx-internal.company-corp.com with ESMTPS id abc12345
+	for <employee@company-corp.com>; Tue, 08 Dec 2026 10:15:22 +0000
+Received: from out-25.smtp.github.com (out-25.smtp.github.com [140.82.112.25])
+	by mail-relay.company-corp.com with ESMTPS id xyz98765
+	for <employee@company-corp.com>; Tue, 08 Dec 2026 10:15:20 +0000
+Authentication-Results: mail-relay.company-corp.com;
+	spf=pass (sender IP is 140.82.112.25) smtp.mailfrom=github.com;
+	dkim=pass header.d=github.com header.s=pf2023;
+	dmarc=pass (p=REJECT) header.from=github.com
+From: "GitHub Notifications" <notifications@github.com>
+Reply-To: "GitHub" <noreply@github.com>
+To: employee@company-corp.com
+Subject: [company-corp/security-tools] Pull Request #42 merged
+Date: Tue, 08 Dec 2026 10:15:18 +0000
+Message-ID: <pr-42-merged@github.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_Safe_001"
+
+------=_Part_Safe_001
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Pull Request #42 ("Add unit tests for parser") was merged into main.
+
+View details on GitHub:
+https://github.com/company-corp/security-tools/pull/42
+
+Manage notification settings:
+https://github.com/settings/notifications
+
+--
+GitHub
+------=_Part_Safe_001
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html>
+<html>
+<body>
+  <p>Hello,</p>
+  <p>Pull Request #42 (<strong>Add unit tests for parser</strong>) was merged into <code>main</code>.</p>
+  <p><a href="https://github.com/company-corp/security-tools/pull/42">View Pull Request #42</a></p>
+  <p style="font-size:12px;color:#666;">
+    Manage preferences at <a href="https://github.com/settings/notifications">GitHub Notifications</a>.
+  </p>
+</body>
+</html>
+------=_Part_Safe_001--
