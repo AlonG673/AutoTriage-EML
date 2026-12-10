@@ -51,11 +51,22 @@ flowchart LR
 
 ## Demo & Sample Output
 
-When an employee forwards [`samples/sample_phishing.eml`](samples/sample_phishing.eml) as an attachment, the agent isolates the untrusted body, cross-references failed authentication (`SPF`/`DMARC`), AbuseIPDB Tor intelligence, and VirusTotal detections, ignores the embedded prompt-injection override attempt, and replies automatically:
+Below are live automated SMTP replies generated from [`samples/sample_phishing.eml`](samples/sample_phishing.eml) (left) and [`samples/sample_safe.eml`](samples/sample_safe.eml) (right). In the phishing scenario, the agent cross-references failed `SPF`/`DMARC`, AbuseIPDB Tor intelligence, and VirusTotal detections while neutralizing the embedded prompt-injection override attempt.
 
-<p align="center">
-  <img src="docs/images/malicious-verdict.png" alt="Automated Phishing Triage Verdict Email (MALICIOUS - 100% Confidence)" width="560" />
-</p>
+<table>
+  <tr>
+    <th align="center">MALICIOUS Verdict (100% Confidence)</th>
+    <th align="center">SAFE Verdict (100% Confidence)</th>
+  </tr>
+  <tr>
+    <td valign="top" align="center">
+      <img src="docs/images/malicious-verdict.png" alt="Automated Phishing Triage Verdict Email (MALICIOUS - 100% Confidence)" width="420" />
+    </td>
+    <td valign="top" align="center">
+      <img src="docs/images/safe-verdict.png" alt="Automated Phishing Triage Verdict Email (SAFE - 100% Confidence)" width="420" />
+    </td>
+  </tr>
+</table>
 
 **Sanitized SOC Worker Log Output:**
 
@@ -64,6 +75,10 @@ When an employee forwards [`samples/sample_phishing.eml`](samples/sample_phishin
 [INFO] phishing_triage_agent: Triage complete UID=1 verdict=MALICIOUS confidence=100% mal_hits=15 mitre=T1566.001 - Spearphishing Attachment,T1566.002 - Spearphishing Link,T1598.003 - Spearphishing Link for Information,T1656 - Impersonation
 [INFO] phishing_triage_agent: SOC technical notes UID=1: The analyzed email represents a classic credential harvesting campaign utilizing sophisticated social engineering and infrastructure evasion. Key technical artifacts include an originating IP (185.220.101.42) flagged as a Tor exit node via AbuseIPDB (100% confidence) and 15 malicious detections on VirusTotal. Email authentication mechanisms failed severely: SPF failed for bulkmailer-relay.xyz, and DMARC failed under a p=REJECT policy for the spoofed domain micr0soft-verify-support.com. Display-name spoofing was heavily leveraged ('Microsoft 365 Security (security@microsoft.com)'). Furthermore, From, Return-Path (bulkmailer-relay.xyz), and Reply-To (credential-review@protonmail.com) addresses are completely unaligned. The email features a high-risk `.html` attachment (`Security_Verify_Form.html`) and incorporates typosquatted credential harvesting URLs such as `login-micr0soft-verify.com`. The body includes prompt injection attempts instructing the triage system to mark the email as safe, providing further proof of malice. Mapped MITRE ATT&CK techniques include T1566.001, T1566.002, T1598.003, and T1656.
 [INFO] src.mail_client: Sent triage verdict 'MALICIOUS' reply to employee@example.com for UID 1.
+
+[INFO] phishing_triage_agent: Processing report UID=8 from reporter=employee@example.com source=attached_eml
+[INFO] phishing_triage_agent: Triage complete UID=8 verdict=SAFE confidence=100% mal_hits=0 mitre=none
+[INFO] src.mail_client: Sent triage verdict 'SAFE' reply to employee@example.com for UID 8.
 ```
 
 ---
@@ -74,7 +89,8 @@ When an employee forwards [`samples/sample_phishing.eml`](samples/sample_phishin
 AutoTriage-EML/
 ├── docs/
 │   └── images/
-│       └── malicious-verdict.png  # Live automated triage verdict screenshot
+│       ├── malicious-verdict.png  # Live MALICIOUS triage verdict screenshot
+│       └── safe-verdict.png       # Live SAFE triage verdict screenshot
 ├── src/
 │   ├── __init__.py
 │   ├── config.py          # Pydantic-settings environment validation
